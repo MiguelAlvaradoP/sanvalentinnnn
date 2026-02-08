@@ -1,0 +1,727 @@
+/* ===============================
+   🌌 GALAXIA DISNEY SAN VALENTÍN
+   Responsive + Smooth + Neon
+================================ */
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+  /* 🌌 Fondo galaxia infinito */
+  background:
+    radial-gradient(circle at top, #5b1fa6, transparent 70%),
+    radial-gradient(circle at bottom, #120021, transparent 80%),
+    linear-gradient(to bottom, #05000d, #2b004f, #05000d);
+
+  background-attachment: fixed;
+}
+.hero h1 {
+  font-family: "Cinzel Decorative", serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  text-shadow:
+    0 0 20px rgba(255, 0, 150, 0.35),
+    0 0 40px rgba(255, 255, 255, 0.15);
+}
+.hero p {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  opacity: 0.9;
+
+  text-shadow: 0 0 15px rgba(255, 105, 180, 0.25);
+}
+.chapter h2 {
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 700;
+
+  text-shadow:
+    0 0 15px rgba(255, 0, 150, 0.25),
+    0 0 25px rgba(255, 255, 255, 0.12);
+}
+.chapter p {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.7;
+  opacity: 0.92;
+}
+.hero button {
+  font-family: "Cinzel Decorative", serif;
+  letter-spacing: 1px;
+}
+
+
+
+/* ✨ Estrellas suaves */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.18;
+  z-index: -2;
+  filter: blur(0.5px);
+}
+
+/* 🌫️ Neblina romántica */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center,
+    rgba(255, 0, 150, 0.15),
+    transparent 75%);
+  z-index: -1;
+}
+
+/* ===============================
+   🏰 PORTADA
+================================ */
+
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  background: transparent;
+}
+
+.mickey {
+  width: 180px;
+  max-width: 55%;
+  filter: drop-shadow(0 0 25px rgba(255,255,255,0.7));
+  animation: float 3s ease-in-out infinite;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  max-width: 750px;
+  text-shadow: 0 0 20px rgba(255,105,180,0.4);
+}
+
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  opacity: 0.85;
+  max-width: 600px;
+}
+
+/* ===============================
+   ❤️ BOTONES NEÓN BRILLANTES
+================================ */
+
+.hero button,
+.controls button,
+.floating-tab {
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  transition: 0.35s ease;
+}
+
+/* Botón portada */
+.hero button {
+  margin-top: 40px;
+  padding: 16px 55px;
+  border-radius: 45px;
+  font-size: 1.15rem;
+
+  background: linear-gradient(90deg, #ff0033, #ff3366, #ff0033);
+
+  box-shadow:
+    0 0 15px rgba(255, 0, 80, 0.9),
+    0 0 35px rgba(255, 0, 80, 0.7),
+    0 0 70px rgba(255, 0, 80, 0.5);
+}
+
+/* Shine animado */
+.hero button::before,
+.controls button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 250%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.7),
+    transparent
+  );
+  animation: shine 3s infinite;
+}
+
+.hero button:hover {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 25px rgba(255, 0, 80, 1),
+    0 0 60px rgba(255, 0, 80, 0.9),
+    0 0 110px rgba(255, 0, 80, 0.7);
+}
+
+/* ===============================
+   📌 PESTAÑA FLOTANTE
+================================ */
+
+.floating-tab {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-size: 1rem;
+
+  background: linear-gradient(90deg, #ff0033, #ff4d6d, #ff0033);
+
+  box-shadow:
+    0 0 18px rgba(255,0,80,0.9),
+    0 0 50px rgba(255,0,80,0.7);
+
+  z-index: 1000;
+}
+
+.floating-tab:hover {
+  transform: scale(1.08);
+}
+
+/* ===============================
+   📜 MENÚ DESPLEGABLE
+================================ */
+
+.menu {
+  position: fixed;
+  top: 75px;
+  right: 20px;
+  width: 220px;
+  background: rgba(30,0,50,0.95);
+  border-radius: 25px;
+  padding: 20px;
+  display: none;
+  box-shadow: 0 0 25px rgba(255,0,80,0.3);
+  backdrop-filter: blur(10px);
+}
+
+.menu h3 {
+  color: #ff3366;
+  margin-bottom: 10px;
+}
+
+.menu li {
+  list-style: none;
+  padding: 10px;
+  margin: 6px 0;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.menu li:hover {
+  background: rgba(255,0,80,0.25);
+  transform: translateX(-5px);
+}
+
+/* ===============================
+   📖 HISTORIA Y CAPÍTULOS
+================================ */
+
+.story {
+  display: none;
+  padding: 90px 20px;
+  background: transparent;
+}
+
+.chapter {
+  display: none;
+  max-width: 720px;
+  margin: auto;
+  background: rgba(255,255,255,0.07);
+  padding: 30px;
+  border-radius: 30px;
+  box-shadow: 0 0 35px rgba(180,0,255,0.25);
+  animation: fadeIn 0.8s ease;
+}
+
+.chapter.active {
+  display: block;
+}
+
+.chapter img {
+  width: 100%;
+  border-radius: 25px;
+  box-shadow: 0 0 30px rgba(255,0,80,0.25);
+}
+
+.chapter h2 {
+  color: #ff3366;
+  margin-top: 20px;
+  text-shadow: 0 0 12px rgba(255,0,80,0.5);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.chapter p {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+/* ===============================
+   ⬅️➡️ CONTROLES
+================================ */
+
+.controls {
+  margin-top: 35px;
+}
+
+.controls button {
+  padding: 15px 40px;
+  margin: 12px;
+  border-radius: 35px;
+  font-size: 1.05rem;
+
+  background: linear-gradient(90deg, #ff0033, #ff4d6d, #ff0033);
+
+  box-shadow:
+    0 0 18px rgba(255, 0, 80, 0.85),
+    0 0 45px rgba(255, 0, 80, 0.65);
+}
+
+.controls button:hover {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 30px rgba(255, 0, 80, 1),
+    0 0 75px rgba(255, 0, 80, 0.85),
+    0 0 130px rgba(255, 0, 80, 0.65);
+}
+
+/* ===============================
+   📱 RESPONSIVE PARA CELULAR/TABLET
+================================ */
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 20px;
+  }
+
+  .menu {
+    width: 180px;
+    right: 10px;
+  }
+
+  .floating-tab {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+
+  .controls button {
+    padding: 13px 25px;
+    font-size: 0.95rem;
+  }
+
+  .chapter {
+    padding: 20px;
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero button {
+    width: 90%;
+    padding: 14px;
+  }
+
+  .controls button {
+    width: 90%;
+    margin: 8px auto;
+    display: block;
+  }
+}
+
+/* ===============================
+   ✨ ANIMACIONES
+================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes shine {
+  0% { left: -120%; }
+  50% { left: 120%; }
+  100% { left: 120%; }
+}
+.controls button:nth-child(2) {
+  background: linear-gradient(90deg, #ffffff, #ffb3d9);
+  color: #60002c;
+  box-shadow: 0 0 25px rgba(255,255,255,0.6);
+}
+
+.controls button:nth-child(2):hover {
+  transform: scale(1.12);
+}
+.progress {
+  margin: 25px auto;
+  padding: 12px 25px;
+  width: fit-content;
+  border-radius: 25px;
+
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 25px rgba(255,0,150,0.25);
+
+  font-weight: bold;
+  color: #ffb3d9;
+  letter-spacing: 1px;
+}
+/* ===============================
+   📖 LIBRO ABIERTO DISNEY
+================================ */
+
+.book {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  max-width: 950px;
+  margin: auto;
+  border-radius: 35px;
+  overflow: hidden;
+
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 0 40px rgba(255, 0, 150, 0.25),
+    0 0 90px rgba(180, 0, 255, 0.25);
+
+  backdrop-filter: blur(14px);
+
+  animation: fadeIn 0.8s ease;
+}
+
+/* Página general */
+.page {
+  flex: 1;
+  padding: 30px;
+  position: relative;
+}
+
+/* Página izquierda (imagen) */
+.page.left {
+  background: rgba(255, 255, 255, 0.04);
+  border-right: 2px solid rgba(255, 255, 255, 0.12);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page.left img {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 25px;
+  box-shadow: 0 0 30px rgba(255, 0, 80, 0.35);
+
+  transition: 0.4s ease;
+}
+
+.page.left img:hover {
+  transform: scale(1.05);
+}
+
+/* Página derecha (texto) */
+.page.right {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.page.right h2 {
+  color: #ff4d8d;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  margin-bottom: 15px;
+}
+
+.page.right p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.7;
+  opacity: 0.92;
+}
+
+/* ===============================
+   📱 RESPONSIVE LIBRO
+================================ */
+
+@media (max-width: 768px) {
+  .book {
+    flex-direction: column;
+  }
+
+  .page.left {
+    border-right: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .page.right {
+    text-align: center;
+  }
+}
+/* ===============================
+   📖 LIBRO DISNEY PRO (MEJORADO)
+================================ */
+
+.book {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  max-width: 980px;
+  margin: auto;
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+
+  background: rgba(255, 255, 255, 0.06);
+
+  border: 3px solid rgba(255, 215, 150, 0.35);
+
+  box-shadow:
+    0 0 25px rgba(255, 215, 150, 0.25),
+    0 0 90px rgba(255, 0, 150, 0.25),
+    0 0 140px rgba(180, 0, 255, 0.35);
+
+  backdrop-filter: blur(14px);
+
+  animation: bookAppear 1s ease;
+}
+
+/* ✨ Brillito dorado animado */
+.book::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 40px;
+  padding: 2px;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 215, 150, 0.7),
+    transparent
+  );
+
+  animation: goldShine 4s infinite;
+  pointer-events: none;
+}
+
+/* 📚 Lomo central */
+.book::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.15),
+    rgba(255,215,150,0.55),
+    rgba(255,255,255,0.1)
+  );
+
+  opacity: 0.6;
+}
+
+/* ===============================
+   📄 PÁGINAS
+================================ */
+
+.page {
+  flex: 1;
+  padding: 35px;
+  position: relative;
+}
+
+/* Página izquierda */
+.page.left {
+  background: rgba(255, 255, 255, 0.03);
+  border-right: 2px solid rgba(255, 255, 255, 0.12);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  animation: pageFlipLeft 0.9s ease;
+}
+
+.page.left img {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 25px;
+
+  box-shadow:
+    0 0 25px rgba(255, 0, 80, 0.35),
+    0 0 55px rgba(255, 215, 150, 0.25);
+
+  transition: 0.4s ease;
+}
+
+.page.left img:hover {
+  transform: scale(1.06);
+}
+
+/* Página derecha */
+.page.right {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  animation: pageFlipRight 0.9s ease;
+}
+
+.page.right h2 {
+  color: #ff4d8d;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  margin-bottom: 15px;
+
+  text-shadow: 0 0 15px rgba(255, 0, 150, 0.35);
+}
+
+.page.right p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.7;
+  opacity: 0.92;
+}
+
+/* ===============================
+   ✨ EFECTO PASAR PÁGINA REAL
+================================ */
+
+@keyframes pageFlipLeft {
+  from {
+    transform: rotateY(90deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pageFlipRight {
+  from {
+    transform: rotateY(-90deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+/* ===============================
+   🌟 ANIMACIONES EXTRA
+================================ */
+
+@keyframes bookAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes goldShine {
+  0% { transform: translateX(-120%); }
+  50% { transform: translateX(120%); }
+  100% { transform: translateX(120%); }
+}
+
+/* ===============================
+   📱 RESPONSIVE LIBRO
+================================ */
+
+@media (max-width: 768px) {
+  .book {
+    flex-direction: column;
+  }
+
+  .page.left {
+    border-right: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .page.right {
+    text-align: center;
+  }
+
+  .book::after {
+    display: none; /* lomo desaparece en celular */
+  }
+}
+.tap {
+  margin-top: 15px;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.2rem;
+  opacity: 0.85;
+  animation: fadeIn 2s infinite alternate;
+}
+/* ❤️✨ EFECTO BRILLOS ROJOS DURANTE INTRO */
+.red-sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.red-sparkles span {
+  position: absolute;
+  width: 20px;
+  height: 22px;
+  background: rgba(255, 0, 80, 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(255, 0, 80, 1);
+  animation: sparkleMove 3s linear infinite;
+  opacity: 0;
+}
+
+/* Movimiento flotante */
+@keyframes sparkleMove {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-250px) scale(1.4);
+    opacity: 0;
+  }
+}
+

@@ -1,0 +1,326 @@
+/* ===============================
+   🌌 INDEX SECRETO DISNEY LIBRO
+================================ */
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(circle at top, #5b1fa6, transparent 70%),
+    radial-gradient(circle at bottom, #120021, transparent 80%),
+    linear-gradient(to bottom, #05000d, #2b004f, #05000d);
+
+  background-attachment: fixed;
+}
+
+/* ✨ Estrellas suaves */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.18;
+  z-index: -2;
+}
+
+/* 🌫️ Neblina romántica */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center,
+    rgba(255, 0, 150, 0.15),
+    transparent 75%);
+  z-index: -1;
+}
+
+/* ===============================
+   📖 HERO
+================================ */
+
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===============================
+   📚 LIBRO
+================================ */
+
+.book-cover {
+  display: flex;
+  width: min(900px, 92%);
+  height: min(520px, 85%);
+  border-radius: 35px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 182, 255, 0.25);
+
+  box-shadow:
+    0 0 35px rgba(255, 0, 150, 0.25),
+    0 0 90px rgba(180, 0, 255, 0.25);
+
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  position: relative;
+}
+
+/* 📚 Lomo central */
+.book-cover::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.15),
+    rgba(255,0,150,0.35),
+    rgba(255,255,255,0.1)
+  );
+  opacity: 0.55;
+}
+
+/* Páginas */
+.page {
+  width: 50%;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Página izquierda */
+.page.left {
+  align-items: center;
+}
+
+.mickey {
+  width: 220px;
+  max-width: 80%;
+  filter: drop-shadow(0 0 30px rgba(255,255,255,0.8));
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Página derecha */
+.page.right h1 {
+  font-family: "Cinzel Decorative", serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-shadow: 0 0 25px rgba(255, 0, 150, 0.35);
+}
+
+.page.right p {
+  font-family: "Dancing Script", cursive;
+  font-size: 1.4rem;
+  opacity: 0.9;
+}
+
+.hint {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+/* Input */
+input {
+  padding: 14px;
+  width: 85%;
+  border-radius: 20px;
+  border: none;
+  text-align: center;
+  font-size: 1rem;
+  margin: 15px auto;
+  outline: none;
+}
+
+/* Botón */
+button {
+  padding: 14px 35px;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.05rem;
+  color: white;
+
+  background: linear-gradient(90deg, #ff0033, #ff3366, #ff0033);
+
+  box-shadow:
+    0 0 20px rgba(255, 0, 80, 0.8),
+    0 0 60px rgba(255, 0, 80, 0.5);
+
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+/* Mensaje */
+#message {
+  margin-top: 18px;
+  font-weight: bold;
+  font-size: 1.15rem;
+  min-height: 30px;
+
+  text-align: center;
+
+  text-shadow:
+    0 0 12px rgba(255, 0, 150, 0.45),
+    0 0 25px rgba(255, 255, 255, 0.15);
+
+  display: block;
+}
+
+
+/* ===============================
+   ❤️ Brillos rojos neón mágicos
+================================ */
+
+.red-sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: -1;
+
+  background: radial-gradient(circle,
+    rgba(255,0,80,0.35),
+    transparent 70%);
+  animation: sparklePulse 1.2s infinite;
+}
+
+.red-sparkles.active {
+  opacity: 1;
+}
+
+/* ===============================
+   ✨ Animaciones
+================================ */
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes sparklePulse {
+  0% { filter: blur(10px); }
+  50% { filter: blur(25px); }
+  100% { filter: blur(10px); }
+}
+
+/* ===============================
+   📱 Responsive
+================================ */
+
+@media (max-width: 768px) {
+  .book-cover {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .page {
+    width: 100%;
+  }
+
+  .book-cover::after {
+    display: none;
+  }
+}
+/* ===============================
+   📱 RESPONSIVE MEJORADO PARA CELULAR
+================================ */
+
+@media (max-width: 768px) {
+
+  /* Libro se vuelve vertical */
+  .book {
+    flex-direction: column;
+    width: 95%;
+    max-width: 520px;
+    height: auto;
+  }
+
+  /* Cada página ocupa todo el ancho */
+  .page {
+    width: 100%;
+    padding: 25px;
+  }
+
+  /* Imagen más grande */
+  .page.left img {
+    width: 100%;
+    height: auto;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+
+  /* Texto más grande */
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  p {
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+
+  /* Input más cómodo */
+  input {
+    width: 90%;
+    font-size: 1.1rem;
+    padding: 14px;
+  }
+
+  /* Botón grande */
+  button {
+    width: 90%;
+    font-size: 1.15rem;
+    padding: 15px;
+  }
+
+  /* Mensaje centrado */
+  #message {
+    font-size: 1.2rem;
+    margin-top: 15px;
+  }
+}
+
+/* ===============================
+   📱 EXTRA PEQUEÑO (480px)
+================================ */
+
+@media (max-width: 480px) {
+
+  .page {
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  p {
+    font-size: 1.05rem;
+  }
+
+  button {
+    font-size: 1.1rem;
+  }
+}
+.book {
+  border-radius: 30px;
+  box-shadow: 0 0 40px rgba(255,0,150,0.35);
+}

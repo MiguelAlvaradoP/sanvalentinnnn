@@ -2,169 +2,61 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Nuestra Historia ✨</title>
-  <link rel="stylesheet" href="style.css">
+  <title>✨ Entrada Secreta ✨</title>
+
+  <!-- Tipografías Disney -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Dancing+Script:wght@600&family=Poppins&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styleindex.css">
 </head>
 
 <body>
 
-  <!-- ===============================
-       🌌 PORTADA
-  =============================== -->
-  <section class="hero" id="hero">
-
-    <img src="imagenes/mickey.png" class="mickey" alt="Mickey">
-
-    <h1>Nuestra historia no empezó en un castillo…</h1>
-    <p>pero sí con magia ✨</p>
-
-    <p class="tap">✨ Toca acá para escuchar la magia ✨</p>
-
-    <button onclick="startStory()">
-      Empezar el cuento 📖
-    </button>
-
-  </section>
-
-
-  <!-- ===============================
-       📌 PESTAÑA FLOTANTE
-  =============================== -->
-  <div class="floating-tab" onclick="toggleMenu()">
-    📌 Capítulos
-  </div>
-
-
-  <!-- ===============================
-       📜 MENÚ DESPLEGABLE
-  =============================== -->
-  <div class="menu" id="menu">
-    <h3>Capítulos ✨</h3>
-
-    <ul>
-      <li onclick="goToChapter(0)">Capítulo 1</li>
-      <li onclick="goToChapter(1)">Capítulo 2</li>
-      <li onclick="goToChapter(2)">Capítulo 3</li>
-      <!-- hasta capítulo 14 -->
-    </ul>
-  </div>
-
-
-  <!-- ===============================
-       📖 HISTORIA COMPLETA
-  =============================== -->
-  <section class="story" id="story">
-
-    <!-- Indicador -->
-    <div class="progress" id="progress">
-      Capítulo 1 de 14 ✨
-    </div>
-
-
-    <!-- ===============================
-         📖 CAPÍTULO 1
-    =============================== -->
-    <div class="chapter active">
-
-      <div class="book magical">
-
-        <!-- Página izquierda -->
-        <div class="page left">
-          <img src="img/foto1.jpg" alt="Recuerdo 1">
-        </div>
-
-        <!-- Página derecha -->
-        <div class="page right">
-          <h2>Capítulo 1: Cuando todo empezó ⭐</h2>
-          <p>
-            Ese día no sabía que estabas a punto de convertirte en mi lugar favorito.
-          </p>
-        </div>
-
-      </div>
-    </div>
-
-
-    <!-- ===============================
-         📖 CAPÍTULO 2
-    =============================== -->
-    <div class="chapter">
-
-      <div class="book magical">
-
-        <!-- Página izquierda -->
-        <div class="page left">
-          <img src="img/foto2.jpg" alt="Recuerdo 2">
-        </div>
-
-        <!-- Página derecha -->
-        <div class="page right">
-          <h2>Capítulo 2: Un momento especial ✨</h2>
-          <p>
-            Cada recuerdo contigo se siente como magia en mi corazón.
-          </p>
-        </div>
-
-      </div>
-    </div>
-
-
-    <!-- ===============================
-         📖 CAPÍTULO 3
-    =============================== -->
-    <div class="chapter">
-
-      <div class="book magical">
-
-        <!-- Página izquierda -->
-        <div class="page left">
-          <img src="img/foto3.jpg" alt="Recuerdo 3">
-        </div>
-
-        <!-- Página derecha -->
-        <div class="page right">
-          <h2>Capítulo 3: Nuestro cuento continúa 💖</h2>
-          <p>
-            Y esto recién comienza…
-          </p>
-        </div>
-
-      </div>
-    </div>
-
-
-    <!-- ===============================
-         ⬅️➡️ CONTROLES
-    =============================== -->
-    <div class="controls">
-
-      <button onclick="prevChapter()">
-        ⬅ Anterior
-      </button>
-
-      <button onclick="goHome()">
-        🏰 Inicio
-      </button>
-
-      <button onclick="nextChapter()">
-        Siguiente ➡
-      </button>
-
-    </div>
-
-  </section>
-
-
-  <!-- ===============================
-       ❤️ BRILLOS ROJOS MÁGICOS
-  =============================== -->
+  <!-- ✨ Brillos rojos mágicos -->
   <div class="red-sparkles" id="sparkles"></div>
 
+  <!-- PORTADA LIBRO -->
+  <section class="hero" id="hero">
 
-  <!-- ===============================
-       📜 SCRIPT
-  =============================== -->
-  <script src="script.js"></script>
+    <div class="book-cover magical">
 
+      <!-- Página izquierda -->
+      <div class="page left">
+        <img src="imagenes/mickey.png" class="mickey" alt="Mickey">
+      </div>
+
+      <!-- Página derecha -->
+      <div class="page right">
+        <h1>✨ Entrada Secreta ✨</h1>
+
+        <p>
+          Solo quien descubra la palabra mágica  
+          podrá abrir este cuento…
+        </p>
+
+        <p class="hint">
+          💌 Cada carta tiene una letra…  
+          juntas forman el hechizo final.
+        </p>
+
+        <!-- INPUT -->
+        <input
+          type="text"
+          id="password"
+          placeholder="Escribe la palabra mágica..."
+        >
+
+        <button onclick="checkPassword()">
+          🔓 Desbloquear historia
+        </button>
+
+        <p id="message"></p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <script src="scriptindex.js"></script>
 </body>
 </html>

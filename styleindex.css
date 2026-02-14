@@ -324,3 +324,100 @@ button:hover {
   border-radius: 30px;
   box-shadow: 0 0 40px rgba(255,0,150,0.35);
 }
+/* ===============================
+   📱 RESPONSIVE PRO PARA CELULAR
+   Se ve grande + mantiene libro
+================================ */
+
+@media (max-width: 768px) {
+
+  body {
+    text-align: center;
+  }
+
+  /* Libro ocupa toda la pantalla */
+  .book,
+  .book-cover {
+    flex-direction: column;
+    width: 95%;
+    max-width: 520px;
+    margin: 25px auto;
+    border-radius: 28px;
+  }
+
+  /* Lomo desaparece */
+  .book::after,
+  .book-cover::after {
+    display: none;
+  }
+
+  /* Páginas ocupan todo */
+  .page {
+    width: 100%;
+    padding: 22px;
+  }
+
+  /* Imagen grande arriba */
+  .page.left img,
+  .mickey {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    border-radius: 22px;
+    margin-bottom: 15px;
+  }
+
+  /* Texto MUCHO más grande */
+  h1 {
+    font-size: 2.2rem !important;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 2rem !important;
+  }
+
+  p {
+    font-size: 1.2rem !important;
+    line-height: 1.7;
+  }
+
+  /* Input cómodo */
+  input {
+    width: 95%;
+    font-size: 1.15rem;
+    padding: 15px;
+    border-radius: 18px;
+  }
+
+  /* Botones tipo app grande */
+  button {
+    width: 95%;
+    padding: 16px;
+    font-size: 1.15rem;
+    border-radius: 35px;
+    margin-top: 12px;
+  }
+
+  /* Mensaje correcto/incorrecto visible */
+  #message {
+    font-size: 1.2rem;
+    margin-top: 15px;
+    padding-bottom: 15px;
+  }
+
+  /* Menú flotante mejor */
+  .floating-tab {
+    top: 12px;
+    right: 12px;
+    font-size: 0.95rem;
+    padding: 10px 16px;
+  }
+
+  /* Capítulos más grandes */
+  .chapter {
+    width: 95%;
+    padding: 22px;
+    border-radius: 25px;
+  }
+}
